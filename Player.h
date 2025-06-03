@@ -1,15 +1,11 @@
-﻿#define var auto
-
-#pragma once
-#include <iostream>
+﻿#pragma once
 #include <memory>
 #include <vector>
 #include <algorithm>
-#include <stack>
 
 #include "Card.h"
 
-enum class kHandCategory
+enum class kPokerHands : std::uint8_t
 {
     kHighCard,
     kOnePair,
@@ -24,23 +20,23 @@ enum class kHandCategory
 };
 
 
-inline const char* to_string(const kHandCategory e)
+inline const char* to_string(const kPokerHands e)
 {
     switch (e)
     {
-    case kHandCategory::kHighCard: return "kHighCard";
-    case kHandCategory::kOnePair: return "kOnePair";
-    case kHandCategory::kTwoPair: return "kTwoPair";
-    case kHandCategory::kThreeOfAKind: return "kThreeOfAKind";
-    case kHandCategory::kStraight: return "kStraight";
-    case kHandCategory::kFlush: return "kFlush";
-    case kHandCategory::kFullHouse: return "kFullHouse";
-    case kHandCategory::kFourOfAKind: return "kFourOfAKind";
-    case kHandCategory::kStraightFlush: return "kStraightFlush";
-    case kHandCategory::kFiveOfAKind: return "kFiveOfAKind";
+    case kPokerHands::kHighCard: return "kHighCard";
+    case kPokerHands::kOnePair: return "kOnePair";
+    case kPokerHands::kTwoPair: return "kTwoPair";
+    case kPokerHands::kThreeOfAKind: return "kThreeOfAKind";
+    case kPokerHands::kStraight: return "kStraight";
+    case kPokerHands::kFlush: return "kFlush";
+    case kPokerHands::kFullHouse: return "kFullHouse";
+    case kPokerHands::kFourOfAKind: return "kFourOfAKind";
+    case kPokerHands::kStraightFlush: return "kStraightFlush";
+    case kPokerHands::kFiveOfAKind: return "kFiveOfAKind";
     }
 
-    throw "unknown hand category";
+    throw "unknown poker hand";
 }
 
 class Player
@@ -50,8 +46,10 @@ public:
     std::vector<std::unique_ptr<Card>> hands;
 
     void PrintHands() const;
-    void SortHands();
+    void SortHandsByRank();
     bool HandlePlayerTurn();
     std::unique_ptr<WindowDrawer> PlayerWindow(bool show_flipped = false, bool show_index = false);
-    std::vector<std::pair<kHandCategory, int>> FindMatchingHandCategory();
+    std::vector<Card*> GetHandsByRankSort();
+    std::vector<Card*> GetHandsBySuitSort() const;
+    std::vector<std::pair<kPokerHands, unsigned short>> FindMatchingPokerHands();
 };
